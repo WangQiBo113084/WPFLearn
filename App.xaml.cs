@@ -30,6 +30,7 @@ namespace 练习WPF
                 }
 
                 Current.Shutdown();
+               //Environment.Exit(0);
             }
         }
         protected override void OnExit(ExitEventArgs e)

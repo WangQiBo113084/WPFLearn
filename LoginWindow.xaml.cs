@@ -31,9 +31,9 @@ namespace 练习WPF
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
             string inputPwd = txtPassword.Password.Trim();
-            string correctPwd = ConfigurationManager.AppSettings["LoginPassword"];
+            string? correctPwd = ConfigurationManager.AppSettings["LoginPassword"];
             // 验证密码
-            if (inputPwd == correctPwd)
+            if (!string.IsNullOrEmpty(correctPwd)&& inputPwd == correctPwd)
             {
                 // 验证通过 → 设置DialogResult为true，关闭登录窗口
                 this.DialogResult = true;

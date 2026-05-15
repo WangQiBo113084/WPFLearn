@@ -169,7 +169,10 @@ namespace 练习WPF
             //  //  txtLog.Text = msg;
             //    // 实时曲线、仪表盘、状态灯都在这里更新
             //});
-            action?.Invoke(msg);
+       
+                action?.Invoke( msg );
+           
+                
         }
 
         // ===================== 停止采集 =====================

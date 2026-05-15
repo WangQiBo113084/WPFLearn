@@ -4,8 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:练习WPF"
+        xmlns:hc="https://handyorg.github.io/handycontrol" d:DataContext="{d:DesignInstance Type=local:DataInfo}"
         mc:Ignorable="d"
-         Title="工控上位机 V1.0" Height="800" Width="1200">
+         Title="工控上位机 V1.0" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized">
     <!--<Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="400*"/>
@@ -53,18 +55,35 @@
 
         <!-- 中间设备状态区 -->
         <Grid Margin="20">
-            <Grid.RowDefinitions>
-                <RowDefinition Height="50"/>
-                <RowDefinition Height="Auto" MinHeight="140.5"/>
-            </Grid.RowDefinitions>
-            <TextBlock Name="tb_state"  Text="设备状态监控:" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
-            <GroupBox Margin="2,10" Grid.Row="1"  Header="设备实时状态" FontSize="14">
-                <StackPanel Margin="20">
-                    <TextBlock Text="设备名称：{Binding Device.DeviceName}" FontSize="12" Margin="0,5"/>
-                    <TextBlock Text="运行状态：{Binding Device.RunStatus}" FontSize="12" Margin="0,5"/>
-                    <TextBlock Text="温度：{Binding Device.Temperature}" FontSize="12" Margin="0,5"/>
-                </StackPanel>
-            </GroupBox>
+
+            <TabControl >
+                <TabItem Header="设备列表" >
+                    <StackPanel Margin="20">
+                        <TextBlock Name="tb_state"  Text="设备状态监控:" FontSize="18" FontWeight="Bold" Margin="0,0,0,10"/>
+                        <GroupBox Margin="2,10" Grid.Row="1"  Header="设备实时状态" FontSize="14">
+                            <StackPanel Margin="20">
+                                <TextBlock Text="{Binding  DeviceName , StringFormat=设备名称：{0}}" FontSize="12" Margin="0,5"/>
+                                <TextBlock Text="{Binding RunStatus ,  StringFormat=运行状态：{0}}" FontSize="12" Margin="0,5"/>
+                                <TextBlock Text="{Binding Temperature,  StringFormat=运行状态：{0}}" FontSize="12" Margin="0,5"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </TabItem>
+                <TabItem Header="数据分析" >
+                    <StackPanel>
+                        <TextBlock Text="数据分析功能开发中..." FontSize="18" FontWeight="Bold" Margin="20"/>
+
+                        <hc:PropertyGrid>
+
+                        </hc:PropertyGrid>
+                    </StackPanel>
+
+                </TabItem>
+
+
+            </TabControl>
+
+
         </Grid>
     </DockPanel>
 </Window>
